@@ -42,6 +42,7 @@ export default function FieldGuide() {
             {INTERESTS.map((i) => <option key={i.id} value={i.id}>{i.label}</option>)}
           </select>
           <span className="fg-toolbar-links">
+            <a href={`#op-${base.id}`} className="fg-jump">Opportunities</a>
             <Link to="/field-guide/archive">Archive</Link>
             <Link to="/field-guide/preferences">Preferences</Link>
             <a href="#feedback">Feedback</a>

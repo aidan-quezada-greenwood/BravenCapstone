@@ -15,7 +15,12 @@ export default function Review() {
   const list = Object.values(items).filter((i) =>
     filter === 'all' ? true : filter === 'open' ? i.status === 'saved' || i.status === 'needs-review' : i.status === filter,
   )
-  const selId = params.get('item') ?? list[0]?.id
+  const [sticky, setSticky] = useState<string | undefined>()
+  // Keep the open item selected after approving or rejecting it, even if the filter no longer lists it.
+  const selId = params.get('item') ?? (sticky && items[sticky] ? sticky : list[0]?.id)
+  useEffect(() => {
+    if (selId && selId !== sticky) setSticky(selId)
+  }, [selId, sticky])
   const sel = selId ? items[selId] : undefined
 
   return (
@@ -34,7 +39,7 @@ export default function Review() {
           <ul>
             {list.map((i) => (
               <li key={i.id}>
-                <button className={`rv-row ${i.id === selId ? 'on' : ''}`} aria-current={i.id === selId} onClick={() => setParams({ item: i.id }, { replace: true })}>
+                <button className={`rv-row ${i.id === selId ? 'on' : ''}`} aria-current={i.id === selId} onClick={() => { setSticky(i.id); setParams({ item: i.id }, { replace: true }) }}>
                   <strong>{i.title}</strong>
                   <span className="muted">{i.org}</span>
                   <StatusTag s={i.status} />

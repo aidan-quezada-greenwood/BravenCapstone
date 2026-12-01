@@ -63,7 +63,7 @@ export default function Campaign() {
               <span><strong>leadconnect</strong> <small>Sample account</small></span>
               <Tag kind="Sample" />
             </div>
-            <div className="ig-viewport" aria-roledescription="carousel" aria-label="Instagram alumni spotlight, sample">
+            <div className="ig-viewport" tabIndex={0} onKeyDown={(e) => { if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1) }} aria-roledescription="carousel" aria-label="Instagram alumni spotlight, sample">
               <div className="ig-track" style={{ transform: `translateX(-${slide * 100}%)` }}>
                 {IG_SLIDES.map((s, i) => (
                   <div key={s.id} className="ig-cell" aria-hidden={i !== slide} aria-roledescription="slide" aria-label={`${i + 1} of ${IG_SLIDES.length}`}>
@@ -71,13 +71,15 @@ export default function Campaign() {
                   </div>
                 ))}
               </div>
-              <button className="ig-nav prev" onClick={() => go(-1)} aria-label="Previous slide">‹</button>
-              <button className="ig-nav next" onClick={() => go(1)} aria-label="Next slide">›</button>
             </div>
-            <div className="ig-dots" role="group" aria-label="Choose slide">
-              {IG_SLIDES.map((s, i) => (
-                <button key={s.id} aria-label={`Slide ${i + 1}`} aria-pressed={i === slide} onClick={() => setSlide(i)} />
-              ))}
+            <div className="ig-controls">
+              <button className="ig-nav" onClick={() => go(-1)} aria-label="Previous slide">‹</button>
+              <div className="ig-dots" role="group" aria-label="Choose slide">
+                {IG_SLIDES.map((s, i) => (
+                  <button key={s.id} aria-label={`Slide ${i + 1}`} aria-pressed={i === slide} onClick={() => setSlide(i)} />
+                ))}
+              </div>
+              <button className="ig-nav" onClick={() => go(1)} aria-label="Next slide">›</button>
             </div>
             <p className="ig-live" aria-live="polite">Slide {slide + 1} of {IG_SLIDES.length}</p>
           </div>

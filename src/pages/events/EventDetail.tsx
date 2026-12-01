@@ -102,10 +102,10 @@ export default function EventDetail() {
               <form className="ed-box form" onSubmit={submit} noValidate>
                 <h2 className="mini-h">RSVP</h2>
                 <Field id="r-name" label="Name" error={err.name}>
-                  <input id="r-name" value={f.name} onChange={(x) => setF({ ...f, name: x.target.value })} onBlur={() => f.name && blur('name')} aria-invalid={!!err.name} aria-describedby={err.name ? 'r-name-err' : undefined} autoComplete="name" />
+                  <input id="r-name" value={f.name} onChange={(x) => { setF({ ...f, name: x.target.value }); if (err.name && x.target.value.trim()) setErr((e) => { const y = { ...e }; delete y.name; return y }) }} onBlur={() => f.name && blur('name')} aria-invalid={!!err.name} aria-describedby={err.name ? 'r-name-err' : undefined} autoComplete="name" />
                 </Field>
                 <Field id="r-email" label="Email" error={err.email}>
-                  <input id="r-email" type="email" value={f.email} onChange={(x) => setF({ ...f, email: x.target.value })} onBlur={() => blur('email')} aria-invalid={!!err.email} aria-describedby={err.email ? 'r-email-err' : undefined} autoComplete="email" />
+                  <input id="r-email" type="email" value={f.email} onChange={(x) => { setF({ ...f, email: x.target.value }); if (err.email && emailOk(x.target.value)) setErr((e) => { const y = { ...e }; delete y.email; return y }) }} onBlur={() => blur('email')} aria-invalid={!!err.email} aria-describedby={err.email ? 'r-email-err' : undefined} autoComplete="email" />
                 </Field>
                 {needsAttendance && (
                   <Field id="r-attendance" label="How will you attend?" error={err.attendance}>
